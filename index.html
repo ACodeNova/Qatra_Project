@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174b50">
+  <meta name="description" content="قطرة، منصة بسيطة لمتابعة استهلاك المياه وتشجيع التوفير.">
+  <title>قطرة | كل قطرة تفرق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Qatra home">
+        <span class="brand-mark">ق</span>
+        <span class="brand-name">قطرة<span>QATRA</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#connect" data-i18n="navConnect">اتصال الجهاز</a>
+        <a href="#overview" data-i18n="navOverview">نظرة عامة</a>
+        <a href="#record" data-i18n="navRecord">أضف قراءة</a>
+        <a href="#history" data-i18n="navHistory">السجل</a>
+      </nav>
+      <div class="top-actions">
+        <button class="language-button" id="languageToggle" type="button">EN</button>
+        <span class="live-label"><span class="live-dot"></span><span data-i18n="liveLabel">متابعة الاستهلاك</span></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">مراقبة ذكية لاستهلاك المياه</span></p>
+          <h1 data-i18n="heroTitle">كل قطرة<br><em>لها حكاية.</em></h1>
+          <p class="hero-description" data-i18n="heroDescription">
+            تابع استهلاك المياه، افهم أرقامك، واكتشف كيف يمكن لتغييرات صغيرة أن تصنع فرقاً كبيراً.
+          </p>
+          <a class="text-link" href="#record"><span data-i18n="startRecording">ابدأ تسجيل قراءة</span><span aria-hidden="true">↙</span></a>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a water drop">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="drop-shadow"></div>
+          <div class="big-drop">
+            <span class="drop-shine"></span>
+            <span class="drop-face">·ᴗ·</span>
+          </div>
+          <span class="art-note note-top" data-i18n="artNoteTop">كل قطرة مهمة</span>
+          <span class="art-note note-bottom">01 / 03</span>
+          <span class="tiny-spark spark-one">✳</span>
+          <span class="tiny-spark spark-two">✦</span>
+        </div>
+        <div class="hero-bottomline">
+          <span data-i18n="heroBottom">الماء مورد ثمين، ومراقبته أول خطوة للحفاظ عليه.</span>
+          <span class="scroll-cue"><span></span><span data-i18n="scroll">اكتشف المزيد</span></span>
+        </div>
+      </section>
+
+      <section class="leak-section section-block" id="leaks">
+        <div class="leak-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="leakEyebrow">حماية المنزل من التسربات</span></p>
+          <h2 data-i18n="leakTitle">اكتشف التسرب<br><em>قبل أن يهدر الماء.</em></h2>
+          <p data-i18n="leakDescription">راقب شبكة المياه واكتشف المنطقة التي تحتاج إلى الفحص.</p>
+          <div class="leak-actions">
+            <button class="leak-demo-button" id="simulateLeak" type="button"><span data-i18n="simulateLeak">تجربة تنبيه تسرب</span><span>↗</span></button>
+            <button class="leak-reset-button" id="resetLeak" type="button" data-i18n="resetLeak">إعادة الحالة الطبيعية</button>
+          </div>
+          <p class="leak-disclaimer" data-i18n="leakDisclaimer">التنبيه التجريبي لا يمثل قراءة حقيقية من حساس.</p>
+        </div>
+        <div class="leak-panel" id="leakPanel" data-state="normal">
+          <div class="leak-panel-head"><span class="system-label" data-i18n="homeSystem">نظام المياه المنزلي</span><span class="system-status"><i class="status-light"></i><span id="leakStatus" data-i18n="systemNormal">الحالة طبيعية</span></span></div>
+          <div class="pipe-visual" aria-hidden="true"><div class="pipe-line"></div><div class="pipe-node node-one"></div><div class="pipe-node node-two"></div><div class="pipe-node node-three"></div><div class="pipe-drop">滴</div></div>
+          <div class="system-readings"><div><span data-i18n="pipeStatus">حالة الشبكة</span><strong id="pipeValue" data-i18n="stable">مستقرة</strong></div><div><span data-i18n="alertStatus">التنبيهات</span><strong id="alertValue" data-i18n="noAlerts">لا توجد تنبيهات</strong></div></div>
+          <div class="alert-message" id="leakMessage" aria-live="polite"><span class="alert-symbol">✓</span><span data-i18n="allClear">لا توجد مؤشرات تسرب في العرض التجريبي.</span></div>
+        </div>
+      </section>
+
+      <section class="connect-section section-block" id="connect">
+        <div class="section-heading connect-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="connectEyebrow">اتصال مباشر بالكاشف</span></p>
+            <h2 data-i18n="connectTitle">من الأنبوب إلى الشاشة، <em>معلومة واضحة.</em></h2>
+          </div>
+          <p class="section-intro" data-i18n="connectIntro">اربط وحدة QATRA عبر Bluetooth لتصل قراءات الحساسات إلى لوحة المتابعة وتحديد منطقة الاشتباه.</p>
+        </div>
+
+        <div class="connect-layout">
+          <div class="connection-card">
+            <div class="connection-topline">
+              <span class="connection-icon">⌁</span>
+              <div><strong data-i18n="deviceConnection">اتصال وحدة الكاشف</strong><small id="connectionState" data-i18n="notConnected">غير متصل</small></div>
+              <span class="connection-indicator" id="connectionIndicator"></span>
+            </div>
+            <p class="connection-copy" data-i18n="connectionCopy">اتصل بوحدة متوافقة مع Bluetooth Low Energy وتستخدم خدمة Nordic UART. عند وصول بيانات الحساسات ستظهر المنطقة المحتمل وجود تلف بها.</p>
+            <button class="connect-button" id="connectDevice" type="button"><span data-i18n="connectBluetooth">اتصال بالكاشف عبر Bluetooth</span><span>↗</span></button>
+            <button class="disconnect-button" id="disconnectDevice" type="button" disabled data-i18n="disconnectDevice">قطع الاتصال</button>
+            <div class="connection-meta"><span data-i18n="protocolLabel">البروتوكول</span><strong>BLE · Nordic UART</strong></div>
+            <p class="connection-note" data-i18n="httpsNote">يعمل الاتصال في Chrome على Android أو الكمبيوتر عبر HTTPS. يحتاج iPhone إلى تطبيق وسيط أو طريقة اتصال مختلفة.</p>
+          </div>
+
+          <div class="location-card">
+            <div class="location-card-head"><div><span class="mini-label" data-i18n="pipeMapLabel">خريطة شبكة الأنابيب</span><h3 data-i18n="whereLeak">أين موضع التلف؟</h3></div><span class="map-live" id="mapLiveLabel" data-i18n="waitingData">في انتظار البيانات</span></div>
+            <div class="pipe-route" aria-label="Pipe sensor locations">
+              <div class="pipe-track"></div>
+              <div class="pipe-zone" data-zone="A"><span class="zone-node">A</span><small data-i18n="zoneEntry">المدخل</small><b class="zone-state" id="zoneAState">—</b></div>
+              <div class="pipe-zone" data-zone="B"><span class="zone-node">B</span><small data-i18n="zoneKitchen">المطبخ</small><b class="zone-state" id="zoneBState">—</b></div>
+              <div class="pipe-zone" data-zone="C"><span class="zone-node">C</span><small data-i18n="zoneBathroom">الحمام</small><b class="zone-state" id="zoneCState">—</b></div>
+              <div class="pipe-zone" data-zone="D"><span class="zone-node">D</span><small data-i18n="zoneHeater">السخان</small><b class="zone-state" id="zoneDState">—</b></div>
+            </div>
+            <div class="location-result" id="locationResult" aria-live="polite"><span class="result-mark">◎</span><div><strong data-i18n="noLocationYet">لم يتم تحديد منطقة</strong><p data-i18n="locationHint">عند اتصال الحساسات، سيظهر هنا رقم المنطقة ومكانها.</p></div></div>
+            <div class="location-footer"><span data-i18n="lastSignal">آخر إشارة</span><strong id="lastSignal">—</strong></div>
+          </div>
+        </div>
+        <div class="connect-bottomline"><span data-i18n="demoLabel">لا يوجد جهاز الآن؟</span><button id="demoLocation" type="button" data-i18n="demoButton">جرّب عرض اكتشاف تلف في المطبخ</button><span class="demo-caption" data-i18n="demoCaption">عرض تجريبي فقط، لا يمثل قراءة حقيقية من حساس.</span></div>
+      </section>
+
+      <section class="overview section-block" id="overview">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="overviewEyebrow">الصورة بالأرقام</span></p>
+            <h2 data-i18n="overviewTitle">استهلاكك، <em>بوضوح.</em></h2>
+          </div>
+          <p class="section-intro" data-i18n="overviewIntro">ملخص بسيط يساعدك تلاحظ التغيير يوماً بعد يوم.</p>
+        </div>
+
+        <div class="metrics-strip">
+          <article class="metric metric-primary">
+            <span class="metric-index">01</span>
+            <p class="metric-label" data-i18n="todayUsage">استهلاك اليوم</p>
+            <div class="metric-value"><strong id="todayTotal">0</strong><span data-i18n="liter">لتر</span></div>
+            <p class="metric-foot" id="todayStatus" data-i18n="noReadings">لم تُسجل قراءة اليوم بعد</p>
+          </article>
+          <article class="metric">
+            <span class="metric-index">02</span>
+            <p class="metric-label" data-i18n="dailyAverage">المتوسط اليومي</p>
+            <div class="metric-value"><strong id="averageTotal">0</strong><span data-i18n="liter">لتر</span></div>
+            <p class="metric-foot" data-i18n="averageFoot">بحسب الأيام المسجلة</p>
+          </article>
+          <article class="metric">
+            <span class="metric-index">03</span>
+            <p class="metric-label" data-i18n="monthlyEstimate">تقدير 30 يوماً</p>
+            <div class="metric-value"><strong id="monthlyTotal">0</strong><span data-i18n="liter">لتر</span></div>
+            <p class="metric-foot" data-i18n="monthlyFoot">إذا استمر نفس المتوسط</p>
+          </article>
+          <article class="metric metric-saving">
+            <span class="metric-index">04</span>
+            <p class="metric-label" data-i18n="possibleSaving">توفير محتمل 10%</p>
+            <div class="metric-value"><strong id="savingTotal">0</strong><span data-i18n="liter">لتر</span></div>
+            <p class="metric-foot" data-i18n="savingFoot">من تقدير الاستهلاك الشهري</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="analysis-section section-block">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="analysisEyebrow">راقب الاتجاه</span></p>
+            <h2 data-i18n="analysisTitle">الماء يتحرك، <em>والأرقام تحكي.</em></h2>
+          </div>
+          <p class="section-intro" data-i18n="analysisIntro">شاهد تغير الاستهلاك في الأيام التي سجلت فيها قراءات.</p>
+        </div>
+        <div class="chart-area">
+          <div class="chart-topline">
+            <div>
+              <span class="chart-caption" data-i18n="chartCaption">الاستهلاك المسجل</span>
+              <strong><span id="chartTotal">0</span> <small data-i18n="liter">لتر</small></strong>
+            </div>
+            <span class="chart-period" data-i18n="lastSeven">آخر 7 أيام</span>
+          </div>
+          <canvas id="usageChart" aria-label="Water consumption chart"></canvas>
+          <div class="chart-legend"><span class="legend-dot"></span><span data-i18n="chartLegend">إجمالي الاستهلاك اليومي</span></div>
+        </div>
+      </section>
+
+      <section class="target-section section-block">
+        <div class="target-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="targetEyebrow">هدفك اليومي</span></p>
+          <h2 data-i18n="targetTitle">خطوة صغيرة، <em>أثر أكبر.</em></h2>
+          <p data-i18n="targetDescription">حدد هدفاً يومياً مناسباً لمشروعك، ثم قارن قراءاتك به. الهدف هنا أداة تعليمية لمتابعة الاستهلاك وليس توصية صحية.</p>
+          <label class="target-input-label" for="dailyTarget" data-i18n="targetLabel">الهدف اليومي باللتر</label>
+          <div class="target-edit">
+            <input id="dailyTarget" type="number" min="1" max="100000" value="250" inputmode="numeric">
+            <button id="saveTarget" type="button" data-i18n="saveTarget">تحديث الهدف</button>
+          </div>
+          <p class="target-feedback" id="targetFeedback" aria-live="polite"></p>
+        </div>
+        <div class="target-visual">
+          <div class="target-ring" id="targetRing">
+            <div class="ring-inner">
+              <strong id="targetPercent">0%</strong>
+              <span data-i18n="ofTarget">من الهدف</span>
+            </div>
+          </div>
+          <p><strong id="targetRemaining">250</strong> <span data-i18n="remainingText">لتر متبقية من الهدف</span></p>
+        </div>
+      </section>
+
+      <section class="record-section section-block" id="record">
+        <div class="record-intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="recordEyebrow">أضف إلى الحكاية</span></p>
+          <h2 data-i18n="recordTitle">سجل قراءة،<br><em>واترك الباقي لقطرة.</em></h2>
+          <p data-i18n="recordDescription">أدخل القياس الذي حصلت عليه من النموذج اليدوي أو من متابعة الاستهلاك. ستظهر القراءة في السجل وتدخل في الحسابات تلقائياً.</p>
+          <div class="record-tip"><span>✳</span><span data-i18n="recordTip">استخدم نفس وحدة القياس في كل مرة حتى تكون المقارنة دقيقة.</span></div>
+        </div>
+        <form class="reading-form" id="readingForm">
+          <div class="form-row">
+            <label for="readingDate" data-i18n="dateLabel">التاريخ</label>
+            <input id="readingDate" type="date" required>
+          </div>
+          <div class="form-row">
+            <label for="readingAmount" data-i18n="amountLabel">كمية المياه (لتر)</label>
+            <input id="readingAmount" type="number" min="0.1" step="0.1" placeholder="مثلاً 35" required>
+          </div>
+          <div class="form-row">
+            <label for="readingActivity" data-i18n="activityLabel">مصدر القراءة</label>
+            <select id="readingActivity">
+              <option value="home" data-i18n="activityHome">استهلاك المنزل</option>
+              <option value="check" data-i18n="activityCheck">فحص منزلي</option>
+              <option value="model" data-i18n="activityModel">النموذج اليدوي</option>
+              <option value="other" data-i18n="activityOther">أخرى</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="readingNote" data-i18n="noteLabel">ملاحظة (اختياري)</label>
+            <input id="readingNote" type="text" maxlength="80" placeholder="أضف ملاحظة قصيرة">
+          </div>
+          <button class="submit-reading" type="submit"><span data-i18n="addReading">إضافة القراءة</span><span>↙</span></button>
+          <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="history-section section-block" id="history">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="historyEyebrow">كل قراءة لها مكان</span></p>
+            <h2 data-i18n="historyTitle">دفتر <em>القراءات.</em></h2>
+          </div>
+          <div class="history-actions">
+            <button class="quiet-button" id="exportCsv" type="button" data-i18n="exportCsv">تصدير CSV</button>
+            <button class="quiet-button danger-button" id="clearHistory" type="button" data-i18n="clearHistory">مسح السجل</button>
+          </div>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="empty-state">
+            <span class="empty-drop">◇</span>
+            <p data-i18n="emptyHistory">لا توجد قراءات حتى الآن. أضف أول قراءة لتبدأ المتابعة.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tips-section section-block">
+        <div class="tips-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="tipsEyebrow">أفكار تستحق التجربة</span></p>
+          <h2 data-i18n="tipsTitle">التوفير يبدأ <em>بعادة.</em></h2>
+        </div>
+        <div class="tips-list">
+          <article class="tip-item"><span>01</span><p data-i18n="tipOne">أغلق الصنبور أثناء تنظيف الأسنان أو وضع الصابون.</p><span class="tip-star">✳</span></article>
+          <article class="tip-item"><span>02</span><p data-i18n="tipTwo">استخدم دلواً عند التنظيف بدلاً من ترك الماء جارياً.</p><span class="tip-star">✳</span></article>
+          <article class="tip-item"><span>03</span><p data-i18n="tipThree">راقب أي تسريب وأبلغ عنه حتى لا يستمر هدر المياه.</p><span class="tip-star">✳</span></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark">ق</span><span class="brand-name">قطرة<span>QATRA</span></span></a>
+      <p data-i18n="footerText">كل قطرة تفرق. لنحافظ على الماء معاً.</p>
+      <span>© 2026 QATRA</span>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
