@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123d4a">
+    <title>قطرة | حكاية كل لتر</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="قطرة">
+                <span class="brand-mark">ق</span>
+                <span>
+                    <strong data-i18n="brand">قَطْرَة</strong>
+                    <small data-i18n="brandTag">حكاية كل لتر</small>
+                </span>
+            </a>
+            <nav class="top-actions">
+                <span class="live-dot" data-i18n="offlineMode">وضع الإدخال اليدوي</span>
+                <button class="language-button" id="languageButton" type="button">English</button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow" data-i18n="eyebrow">مشروع توعية ومتابعة استهلاك المياه</p>
+                    <h1 data-i18n="heroTitle">كل قطرة لها <em>حكاية.</em></h1>
+                    <p class="hero-description" data-i18n="heroDescription">
+                        سجّل قراءات أداتك اليدوية، واكتشف أين تذهب المياه، وحوّل الأرقام الصغيرة إلى عادات أذكى.
+                    </p>
+                    <a class="hero-link" href="#addReading" data-i18n="startNow">ابدأ تسجيل قراءة <span>↙</span></a>
+                </div>
+                <div class="hero-art" aria-label="رسمة قطرة ماء">
+                    <div class="sun-shape"></div>
+                    <div class="water-drop">
+                        <span class="drop-eye eye-one"></span>
+                        <span class="drop-eye eye-two"></span>
+                        <span class="drop-smile"></span>
+                        <span class="drop-cheek cheek-one"></span>
+                        <span class="drop-cheek cheek-two"></span>
+                    </div>
+                    <div class="art-note note-top" data-i18n="mascotNote">أنا قطّورة!</div>
+                    <div class="art-note note-bottom" data-i18n="mascotSub">خلّينا نوفرها سوا</div>
+                    <span class="spark spark-one">✳</span>
+                    <span class="spark spark-two">✦</span>
+                </div>
+            </section>
+
+            <section class="section-heading">
+                <div>
+                    <p class="eyebrow" data-i18n="overviewEyebrow">لوحة المتابعة</p>
+                    <h2 data-i18n="overviewTitle">صورة استهلاكك اليوم</h2>
+                </div>
+                <span class="date-chip" id="todayLabel"></span>
+            </section>
+
+            <section class="stats-grid" aria-label="ملخص الاستهلاك">
+                <article class="stat-card stat-main">
+                    <span class="stat-label" data-i18n="todayUse">استهلاك اليوم</span>
+                    <strong class="stat-number" id="todayUsage">0 <small>لتر</small></strong>
+                    <span class="stat-foot" id="todayNote" data-i18n="waitingData">أضف أول قراءة لتبدأ الحكاية</span>
+                    <span class="stat-icon">◒</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label" data-i18n="weeklyAverage">متوسط آخر 7 أيام</span>
+                    <strong class="stat-number" id="weeklyAverage">0 <small>لتر/يوم</small></strong>
+                    <span class="stat-foot" data-i18n="averageHint">متوسط القراءات المسجلة</span>
+                    <span class="stat-icon">⌁</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label" data-i18n="monthlyEstimate">تقدير 30 يومًا</span>
+                    <strong class="stat-number" id="monthlyEstimate">0 <small>لتر</small></strong>
+                    <span class="stat-foot" data-i18n="estimateHint">تقدير مبني على متوسطك</span>
+                    <span class="stat-icon">◷</span>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label" data-i18n="savedAmount">توفيرك المحتمل</span>
+                    <strong class="stat-number" id="potentialSaving">0 <small>لتر</small></strong>
+                    <span class="stat-foot" data-i18n="savingHint">إذا خفّضت استهلاكك 10٪</span>
+                    <span class="stat-icon">✳</span>
+                </article>
+            </section>
+
+            <section class="content-grid">
+                <article class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow" data-i18n="chartEyebrow">راقب التغيير</p>
+                            <h2 data-i18n="chartTitle">رحلة استهلاك المياه</h2>
+                        </div>
+                        <span class="mini-legend"><i></i><span data-i18n="chartLegend">لتر في اليوم</span></span>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="usageChart" height="230" aria-label="رسم بياني لاستهلاك المياه"></canvas>
+                        <div class="empty-chart" id="emptyChart" data-i18n="chartEmpty">سجّل قراءتين أو أكثر لعرض خط الاستهلاك.</div>
+                    </div>
+                    <div class="chart-footer">
+                        <span data-i18n="chartFoot">كلما اتسعت الصورة، أصبح قرار التوفير أوضح.</span>
+                        <button class="text-button" id="exportButton" type="button" data-i18n="exportCsv">تصدير القراءات CSV ↗</button>
+                    </div>
+                </article>
+
+                <article class="panel insight-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow" data-i18n="insightEyebrow">رسالة من قطّورة</p>
+                            <h2 data-i18n="insightTitle">ماذا تقول الأرقام؟</h2>
+                        </div>
+                        <span class="tiny-drop">滴</span>
+                    </div>
+                    <div class="mascot-message">
+                        <div class="tiny-mascot">☺</div>
+                        <p id="insightMessage" data-i18n="firstInsight">لسه مستني أول قراءة منك. ابدأ بقياس بسيط، وأنا هساعدك تفهم النتيجة!</p>
+                    </div>
+                    <div class="target-box">
+                        <div class="target-top">
+                            <span data-i18n="dailyTarget">هدف التوفير اليومي</span>
+                            <strong><span id="targetValue">150</span> <small data-i18n="litres">لتر</small></strong>
+                        </div>
+                        <input type="range" id="targetSlider" min="50" max="500" step="10" value="150">
+                        <div class="range-labels">
+                            <span data-i18n="lessUse">استهلاك أقل</span>
+                            <span data-i18n="adjustTarget">حرّك المؤشر لتغيير الهدف</span>
+                        </div>
+                    </div>
+                    <p class="small-note" data-i18n="targetNote">الهدف قابل للتعديل حسب عدد الأفراد وطبيعة الاستخدام.</p>
+                </article>
+            </section>
+
+            <section class="lower-grid">
+                <article class="panel form-panel" id="addReading">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow" data-i18n="recordEyebrow">دفتر القراءات</p>
+                            <h2 data-i18n="recordTitle">أضف قراءة جديدة</h2>
+                        </div>
+                        <span class="form-number">01</span>
+                    </div>
+                    <p class="form-intro" data-i18n="recordIntro">استخدم القياس الذي حصلت عليه من نموذجك اليدوي، ثم أدخله هنا.</p>
+                    <form id="readingForm">
+                        <label for="readingDate" data-i18n="dateLabel">تاريخ القراءة</label>
+                        <input id="readingDate" type="date" required>
+                        <label for="readingValue" data-i18n="amountLabel">كمية المياه المستخدمة (لتر)</label>
+                        <div class="input-with-unit">
+                            <input id="readingValue" type="number" min="0.1" max="100000" step="0.1" placeholder="مثال: 85" required>
+                            <span data-i18n="litres">لتر</span>
+                        </div>
+                        <label for="readingActivity" data-i18n="activityLabel">مصدر القياس</label>
+                        <select id="readingActivity">
+                            <option value="whole" data-i18n="wholeHome">إجمالي الاستخدام</option>
+                            <option value="washing" data-i18n="washing">غسيل</option>
+                            <option value="kitchen" data-i18n="kitchen">المطبخ</option>
+                            <option value="bathroom" data-i18n="bathroom">الحمّام</option>
+                            <option value="other" data-i18n="other">استخدام آخر</option>
+                        </select>
+                        <label for="readingNote" data-i18n="noteLabel">ملاحظة (اختياري)</label>
+                        <input id="readingNote" type="text" maxlength="70" data-i18n-placeholder="notePlaceholder" placeholder="مثال: قياس تجربة غسل اليدين">
+                        <button class="primary-button" type="submit"><span data-i18n="saveReading">حفظ القراءة</span><b>＋</b></button>
+                        <p class="form-feedback" id="formFeedback" role="status"></p>
+                    </form>
+                </article>
+
+                <article class="panel history-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow" data-i18n="historyEyebrow">ما تم تسجيله</p>
+                            <h2 data-i18n="historyTitle">سجل القراءات</h2>
+                        </div>
+                        <span class="history-count" id="readingCount">0</span>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <div class="history-empty" data-i18n="historyEmpty">لا توجد قراءات حتى الآن. أضف أول قراءة من النموذج.</div>
+                    </div>
+                    <button class="clear-button" id="clearButton" type="button" data-i18n="clearAll">مسح كل القراءات</button>
+                </article>
+            </section>
+
+            <section class="tips-section">
+                <div class="tips-title">
+                    <p class="eyebrow" data-i18n="tipsEyebrow">خطوة صغيرة تصنع فرقًا</p>
+                    <h2 data-i18n="tipsTitle">أفكار ذكية لتوفير المياه</h2>
+                </div>
+                <div class="tips-grid">
+                    <article class="tip-card"><span>01</span><div class="tip-icon">◉</div><h3 data-i18n="tipOneTitle">اقفل الصنبور</h3><p data-i18n="tipOneText">أغلق المياه أثناء تنظيف الأسنان أو وضع الصابون.</p></article>
+                    <article class="tip-card"><span>02</span><div class="tip-icon">▤</div><h3 data-i18n="tipTwoTitle">استخدم وعاءً</h3><p data-i18n="tipTwoText">جرّب جمع كمية محددة بدل ترك المياه جارية.</p></article>
+                    <article class="tip-card"><span>03</span><div class="tip-icon">⌕</div><h3 data-i18n="tipThreeTitle">قارن قراءاتك</h3><p data-i18n="tipThreeText">قارن نفس النشاط في يومين لتعرف أثر التغيير.</p></article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span class="footer-brand">قَطْرَة <b>●</b></span>
+            <span data-i18n="footerText">مشروع مدرسي للتوعية بالاستهلاك المسؤول للمياه.</span>
+            <span data-i18n="footerMade">كل قطرة تفرق.</span>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
